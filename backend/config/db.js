@@ -1,21 +1,19 @@
 const mongoose = require('mongoose');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 let isConnected = false;
 let fallbackMode = false;
 
 const getFallbackDir = () => {
-  const dirName = process.env.AI_WORKER_DATA_DIR || 'data_ai_worker';
+  const dirName = process.env.AI_WORKER_DATA_DIR || (process.env.VERCEL ? path.join(os.tmpdir(), 'data_ai_worker') : 'data_ai_worker');
   const dirPath = path.isAbsolute(dirName) ? dirName : path.join(__dirname, '..', dirName);
   if (!fs.existsSync(dirPath)) {
     fs.mkdirSync(dirPath, { recursive: true });
   }
   return dirPath;
 };
-
-// Ensure default fallback directory exists
-getFallbackDir();
 
 const connectDB = async () => {
   const mongoURI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/homeease_ai_worker';
@@ -25,10 +23,15 @@ const connectDB = async () => {
     console.log('FORCE_JSON_DB enabled. Using isolated JSON store:', getFallbackDir());
     return;
   }
+  if (mongoose.connection.readyState === 1) {
+    isConnected = true;
+    fallbackMode = false;
+    return;
+  }
   try {
     mongoose.set('strictQuery', false);
     await mongoose.connect(mongoURI, {
-      serverSelectionTimeoutMS: 2000 // Try for 2 seconds
+      serverSelectionTimeoutMS: 8000
     });
     isConnected = true;
     fallbackMode = false;
@@ -37,6 +40,7 @@ const connectDB = async () => {
     console.error('MongoDB connection failed. Falling back to isolated local JSON database mode.');
     isConnected = false;
     fallbackMode = true;
+    getFallbackDir();
   }
 };
 
