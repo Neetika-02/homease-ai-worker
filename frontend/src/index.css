@@ -23,6 +23,11 @@
   box-sizing: border-box;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-light);
@@ -2125,4 +2130,270 @@ h1, h2, h3, h4, h5, h6 {
   padding: 20px;
   text-align: center;
   color: #475569;
+}
+
+.nav-mobile-toggle {
+  display: none;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: var(--text-dark);
+  border-radius: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile & Tablet Responsive Overrides */
+@media (max-width: 768px) {
+  .main-content-area {
+    padding: 84px 14px 32px 14px;
+  }
+
+  .navbar {
+    height: 64px;
+  }
+
+  .navbar-container {
+    padding: 0 14px;
+    gap: 8px;
+  }
+
+  .navbar-logo {
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .nav-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+    padding: 8px 16px 14px;
+    z-index: 999;
+  }
+
+  .nav-menu.nav-menu-open {
+    display: flex;
+  }
+
+  .nav-menu li a {
+    display: flex;
+    padding: 11px 6px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 15px;
+  }
+
+  .nav-menu li:last-child a {
+    border-bottom: none;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
+
+  .btn-login-nav {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .user-name {
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13.5px;
+  }
+
+  .hero-section {
+    margin-bottom: 36px;
+  }
+
+  .hero-banner {
+    height: auto;
+    min-height: 360px;
+    border-radius: 16px;
+  }
+
+  .hero-image-wrapper {
+    min-height: 360px;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-overlay {
+    position: relative;
+    height: auto;
+    min-height: 360px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.9) 68%, rgba(255,255,255,0.78) 100%);
+    padding: 28px 20px;
+    align-items: flex-start;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  .welcome-tag {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .categories-grid,
+  .services-items-grid,
+  .services-small-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .features-section {
+    padding: 24px 18px;
+  }
+
+  .feature-container,
+  .services-content-layout,
+  .checkout-layout,
+  .form-row-two,
+  .form-row-three,
+  .order-card-details,
+  .job-card-grid,
+  .contact-layout,
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .order-card-header,
+  .job-card-header,
+  .job-status-update-control {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .delivery-form,
+  .auth-form,
+  .order-card-card {
+    padding: 20px 16px;
+  }
+
+  .admin-dashboard-page {
+    padding: 12px !important;
+  }
+
+  .admin-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px !important;
+  }
+
+  .profile-page {
+    margin: 16px auto !important;
+    padding: 12px !important;
+  }
+
+  .dashboard-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .worker-meta-details {
+    text-align: left;
+  }
+
+  .dashboard-tabs {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    padding: 8px 12px;
+    font-size: 13.5px;
+  }
+
+  .ai-goal-card {
+    padding: 16px;
+  }
+
+  .ai-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ai-approval-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .razorpay-modal {
+    flex-direction: column;
+    height: auto;
+    max-height: 92vh;
+    overflow-y: auto;
+    margin: 12px;
+  }
+
+  .razorpay-left-panel {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .footer {
+    padding: 40px 16px 20px;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-kpi-grid,
+  .ai-blocked-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-subtabs button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .service-mini-card {
+    flex-direction: column;
+  }
+
+  .service-mini-card img {
+    width: 100%;
+    height: 140px;
+  }
+
+  .role-selector-flex {
+    flex-direction: column;
+    gap: 10px;
+  }
 }
